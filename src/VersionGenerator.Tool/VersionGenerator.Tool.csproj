@@ -24,6 +24,8 @@
   <PropertyGroup>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>vgen</ToolCommandName>
+    <RuntimeIdentifiers>win-x64;linux-x64;osx-arm64</RuntimeIdentifiers>
+    <PublishAot>true</PublishAot>
   </PropertyGroup>
 
   <ItemGroup>
