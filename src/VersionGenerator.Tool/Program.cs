@@ -6,13 +6,11 @@ var minorOption = Options.MinorVersion();
 var epochOption = Options.Epoch();
 var timestampOption = Options.Timestamp();
 
-var root = new RootCommand();
-root.Name = "vgen";
-root.Description = "Version Generator";
-root.AddCommand(Commands.A(majorOption, minorOption, timestampOption));
-root.AddCommand(Commands.B(timestampOption));
-root.AddCommand(Commands.C(majorOption, timestampOption));
-root.AddCommand(Commands.D(majorOption, timestampOption));
-root.AddCommand(Commands.E(majorOption, epochOption, timestampOption));
+var root = new RootCommand("Version Generator");
+root.Subcommands.Add(Commands.A(majorOption, minorOption, timestampOption));
+root.Subcommands.Add(Commands.B(timestampOption));
+root.Subcommands.Add(Commands.C(majorOption, timestampOption));
+root.Subcommands.Add(Commands.D(majorOption, timestampOption));
+root.Subcommands.Add(Commands.E(majorOption, epochOption, timestampOption));
 
-await root.InvokeAsync(args);
+return await root.Parse(args).InvokeAsync();

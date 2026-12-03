@@ -5,8 +5,11 @@ using System.Text.RegularExpressions;
 
 namespace VersionGenerator.Tool;
 
-internal static class TimestampParser
+internal static partial class TimestampParser
 {
+    [GeneratedRegex("[0-9]{4}")]
+    private static partial Regex YearRegex { get; }
+
     public static bool TryParse(string value, out DateTimeOffset timestamp, out string message)
     {
         // Handle missing input.
@@ -82,7 +85,7 @@ internal static class TimestampParser
             }
         }
 
-        if (Regex.IsMatch(value, "[0-9]{4}") && int.TryParse(value, out var year))
+        if (YearRegex.IsMatch(value) && int.TryParse(value, out var year))
         {
             timestamp = new DateTimeOffset(year, 1, 1, 0, 0, 0, TimeSpan.Zero);
             message = null;
