@@ -24,8 +24,17 @@
   <PropertyGroup>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>vgen</ToolCommandName>
-    <RuntimeIdentifiers>win-x64;linux-x64;osx-arm64</RuntimeIdentifiers>
+    <!-- A Native AOT package for win-x64, plus a framework-dependent "any" package for every other platform. -->
+    <!-- Native AOT can only be compiled on the OS it targets, so adding another AOT platform means packing on that OS. See x-build.ps1. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ToolPackageRuntimeIdentifiers>$(RuntimeIdentifiers);any</ToolPackageRuntimeIdentifiers>
     <PublishAot>true</PublishAot>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Keep debug symbols and the library's XML docs out of the tool packages. -->
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <AllowedReferenceRelatedFileExtensions>.none</AllowedReferenceRelatedFileExtensions>
   </PropertyGroup>
 
   <ItemGroup>
