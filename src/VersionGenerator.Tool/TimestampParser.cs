@@ -7,7 +7,7 @@ namespace VersionGenerator.Tool;
 
 internal static partial class TimestampParser
 {
-    [GeneratedRegex("[0-9]{4}")]
+    [GeneratedRegex(@"\A[0-9]{4}\z")]
     private static partial Regex YearRegex { get; }
 
     public static bool TryParse(string value, out DateTimeOffset timestamp, out string message)
@@ -85,7 +85,9 @@ internal static partial class TimestampParser
             }
         }
 
-        if (YearRegex.IsMatch(value) && int.TryParse(value, out var year))
+        // If the user entered exactly four digits, we'll treat it as a year (the start of that year, in UTC).
+        // Year 0000 isn't representable, so it falls through and is rejected below.
+        if (YearRegex.IsMatch(value) && int.TryParse(value, out var year) && year >= 1)
         {
             timestamp = new DateTimeOffset(year, 1, 1, 0, 0, 0, TimeSpan.Zero);
             message = null;
