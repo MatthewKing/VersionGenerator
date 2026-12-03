@@ -22,13 +22,16 @@ public static class VersionTypeA
     public static Version GenerateFromTimestamp(DateTimeOffset timestamp, int major, int minor)
     {
         var utcTimestamp = timestamp.ToUniversalTime();
-        var daysPart = (utcTimestamp - Epoch).TotalDays;
-        var secondsPart = utcTimestamp.TimeOfDay.TotalSeconds / 2;
+
+        // Both parts are rounded down (not to nearest), so that the build part only changes
+        // at midnight UTC, which is the same moment that the revision part resets.
+        var daysPart = Math.Floor((utcTimestamp - Epoch).TotalDays);
+        var secondsPart = Math.Floor(utcTimestamp.TimeOfDay.TotalSeconds / 2);
 
         return new Version(
             major: major,
             minor: minor,
-            build: Convert.ToInt32(daysPart),
-            revision: Convert.ToInt32(secondsPart));
+            build: (int)daysPart,
+            revision: (int)secondsPart);
     }
 }

@@ -63,14 +63,28 @@ public static class Commands
 
     public static Command E(Option<int> majorOption, Option<DateTimeOffset> epochOption, Option<DateTimeOffset> timestampOption)
     {
-        var command = new Command("E", "Generates a version using the type-D format") { majorOption, epochOption, timestampOption };
+        var command = new Command("E", "Generates a version using the type-E format") { majorOption, epochOption, timestampOption };
         command.SetAction(parseResult =>
         {
             var major = parseResult.GetValue(majorOption);
             var epoch = parseResult.GetValue(epochOption);
             var timestamp = parseResult.GetTimestampOrNow(timestampOption);
+
+            if (timestamp < epoch)
+            {
+                Console.Error.WriteLine("The epoch must not be later than the timestamp.");
+                return 1;
+            }
+
+            if (timestamp - epoch > VersionTypeE.MaximumTimeSinceEpoch)
+            {
+                Console.Error.WriteLine("The epoch is too far before the timestamp. A type-E version can only represent just under 16 years past its epoch.");
+                return 1;
+            }
+
             var version = VersionTypeE.GenerateFromTimestamp(timestamp, major, epoch);
             Console.WriteLine(version);
+            return 0;
         });
 
         return command;
